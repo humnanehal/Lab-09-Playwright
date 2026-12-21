@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Book Issue System</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+  label { display: block; margin-top: 12px; }
+  input, select { width: 100%; padding: 6px; margin-top: 4px; }
+  button { margin-top: 16px; padding: 8px 16px; }
+  #result { margin-top: 16px; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h2>Library Book Issue</h2>
+  <label for="memberType">Member type</label>
+  <select id="memberType">
+    <option value="student">Student</option>
+    <option value="faculty">Faculty</option>
+  </select>
+
+  <label for="books">Total books to be held after this issue</label>
+  <input id="books" type="text">
+
+  <label><input id="fine" type="checkbox" style="width:auto"> Member has an unpaid fine</label>
+
+  <button id="issueBtn">Issue Books</button>
+  <p id="result"></p>
+
+<script>
+  function canIssue(books, memberType, hasFine) {
+    if (!/^\d+$/.test(books)) return false;      // blank, negative, decimal, text
+    const n = parseInt(books, 10);
+    const limit = memberType === 'faculty' ? 10 : 5;
+    if (hasFine) return false;
+    return n >= 1 && n <= limit;
+  }
+  document.getElementById('issueBtn').addEventListener('click', () => {
+    const ok = canIssue(
+      document.getElementById('books').value.trim(),
+      document.getElementById('memberType').value,
+      document.getElementById('fine').checked
+    );
+    const r = document.getElementById('result');
+    r.textContent = ok ? 'Books issued successfully' : 'Issue rejected';
+    r.style.color = ok ? 'green' : 'red';
+  });
+</script>
+</body>
+</html>
